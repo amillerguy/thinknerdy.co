@@ -430,7 +430,17 @@
         .tl-phase { grid-template-columns: 1fr; gap: 6px 0; }
         .price-card .price { font-size: 44px; }
       }
-    </style>
+    
+      .post-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+      @media (max-width:900px){ .post-grid{grid-template-columns:1fr} }
+      .post-card { background:var(--bg); border:1px solid var(--line); border-radius:18px; padding:22px; display:flex; flex-direction:column; }
+      .post-card img { width:100%; height:auto; border-radius:12px; margin-bottom:16px; }
+      .post-card .meta { font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--orange-deep); margin:0 0 8px; }
+      .post-card h3 { font-size:21px; line-height:1.2; margin:0 0 10px; }
+      .post-card p { color:var(--text-2); font-size:15.5px; line-height:1.55; }
+      .post-card .btn { margin-top:auto; align-self:flex-start; }
+      .see-more { text-align:center; margin-top:28px; }
+</style>
   </head>
   <body>
     <header class="nav">
@@ -803,17 +813,28 @@
             <h2>Thinking out loud, in public</h2>
             <p>Occasional essays on analytics, AI, and the tools reshaping both, written for curious readers.</p>
           </div>
-          <article class="post">
-            <div class="photo">
+          <div class="post-grid">
+            <article class="post-card">
+              <img src="notes/google-analytics-is-great/hero.webp" alt="ThinkNerdy mascot looking through an orange telescope at a dashboard, coins, carts, a phone, and a handshake" width="1600" height="900" loading="lazy" />
+              <p class="meta">Dec 15, 2026 · Analytics</p>
+              <h3>Google Analytics Is Great... Stop Relying On It</h3>
+              <p>GA is a brilliant witness and a terrible judge. Why GA alone can't tell you revenue truth or cause — and the stack to build around it.</p>
+              <a class="btn btn-orange" href="notes/google-analytics-is-great/">Read more</a>
+            </article>
+            <article class="post-card">
               <img src="notes/i-dont-trust-my-ai/hero.webp" alt="Illustration of a nerd placing the top block on a tower of four charcoal blocks with orange shield checkmarks, while a friendly AI robot holds a blueprint" width="1600" height="900" loading="lazy" />
-            </div>
-            <div>
-              <p class="meta">First post · AI · Measurement</p>
+              <p class="meta">Dec 15, 2026 · AI · Measurement</p>
               <h3>I Don't Trust My AI. That's the Point.</h3>
-              <p>"How do you know the AI's work is right?" I don't trust it. I check it — and the checks compound. A trust ladder for GA4, GTM, and measurement work that has to be right: written standards, automated validators, scripted journeys, standing monitors, and a human on every one-way door.</p>
-              <a class="btn btn-orange" href="notes/i-dont-trust-my-ai/">Read more <span class="line-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-            </div>
-          </article>
+              <p>"How do you know the AI's work is right?" I don't trust it. I check it — and the checks compound, one verified rung at a time.</p>
+              <a class="btn btn-orange" href="notes/i-dont-trust-my-ai/">Read more</a>
+            </article>
+            <article class="post-card">
+              <p class="meta">Coming soon · AI</p>
+              <h3>Are AI Subscriptions the Next Streaming Services?</h3>
+              <p>We cut the cord, then rebuilt cable one $10 subscription at a time. AI is moving down the same road — just not in the way you'd expect.</p>
+            </article>
+          </div>
+          <p class="see-more"><a class="btn btn-orange" href="notes/">See more articles</a></p>
         </div>
       </section>
 
