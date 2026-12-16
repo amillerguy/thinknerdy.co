@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Don't Trust My AI. That's the Point. — ThinkNerdy</title>
+<meta name="description" content="I don't trust my AI's analytics work. I check it — and the checks compound. A trust ladder for GA4, GTM, and measurement work that has to be right.">
+<link rel="canonical" href="https://thinknerdy.co/notes/i-dont-trust-my-ai">
+<meta property="og:type" content="article">
+<meta property="og:title" content="I Don't Trust My AI. That's the Point.">
+<meta property="og:description" content="How AI earns autonomy in analytics work — one verified rung at a time.">
+<meta property="og:url" content="https://thinknerdy.co/notes/i-dont-trust-my-ai">
+<meta property="og:image" content="https://thinknerdy.co/notes/i-dont-trust-my-ai/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#FC871E;--orange-deep:#D96E08;--orange-soft:#FDA24D;--orange-pale:#FFF1E3;--ink:#17181C;--charcoal:#2A2928;--bg:#FFFFFF;--bg-panel:#F7F7F8;--text:#17181C;--text-2:#45454C;--line:#E3E3E6;--line-strong:#C9C9CE;--hero-bg:#17181C;--hero-text:#F6F6F7;--shadow:0 1px 2px rgba(23,24,28,.05),0 10px 28px rgba(23,24,28,.07)}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.65}
+.mono{font-family:"JetBrains Mono",monospace}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.logo{font-family:Montserrat,sans-serif;font-weight:900;font-size:29px;letter-spacing:-.02em;line-height:1} .logo span{color:var(--orange)}
+.tag{font-size:13px;color:var(--text-2)}
+@media(max-width:560px){.tag{display:none}}
+.hero-band{background:var(--hero-bg);background-image:radial-gradient(rgba(246,246,247,.055) 1.2px,transparent 1.3px);background-size:24px 24px;color:var(--hero-text);padding:clamp(40px,6vw,72px) 22px clamp(36px,5vw,60px)}
+.hero-inner{max-width:760px;margin:0 auto}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-deep);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--orange);border-radius:2px}
+.hero-band .kicker{color:var(--orange-soft)}
+h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-.01em;margin:12px 0}
+.dek{font-size:20px;opacity:.85;margin:0 0 20px;line-height:1.45}
+.meta{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.06em;opacity:.75}
+main{max-width:760px;margin:0 auto;padding:32px 22px 56px}
+img.hero{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);display:block}
+.share{display:flex;align-items:center;gap:10px;margin:22px 0 6px}
+.share .mono{font-size:12px;letter-spacing:.1em;color:var(--text-2);margin-right:2px}
+.share a,.copy-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:11px;background:var(--bg-panel);color:var(--text);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;font-family:Inter,sans-serif;font-size:13px;font-weight:600}
+.copy-btn{width:auto;padding:0 14px}
+.share a:hover,.copy-btn:hover{border-color:var(--orange);color:var(--orange-deep)}
+h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:28px;line-height:1.15;margin:42px 0 12px}
+h3{font-family:Montserrat,sans-serif;font-weight:800;font-size:21px;line-height:1.2;margin:30px 0 8px}
+p,li{font-size:18px} code{background:var(--orange-pale);padding:1px 6px;border-radius:6px;font-size:.92em}
+a{color:var(--orange-deep)}
+.pull{background:var(--orange-pale);border-radius:16px;padding:26px 28px;margin:36px 0;display:flex;gap:14px;align-items:flex-start}
+.pull-mark{font-family:Montserrat,sans-serif;font-weight:900;font-size:44px;line-height:.8;color:var(--orange)}
+.pull p{font-family:Montserrat,sans-serif;font-weight:800;font-size:24px;line-height:1.25;margin:0}
+.ladder-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin:36px 0;box-shadow:var(--shadow)}
+.ladder-head .mono{font-size:12px;letter-spacing:.1em;color:var(--orange-deep);display:block;margin-bottom:6px}
+.ladder-head strong{font-family:Montserrat,sans-serif;font-weight:900;font-size:24px;line-height:1.15}
+.rungs{list-style:none;margin:20px 0;padding:0;display:grid;gap:10px}
+.rungs li{display:flex;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+.rung-num{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--orange-deep);font-size:13px}
+.rungs strong{display:block;font-size:16.5px;line-height:1.25} .rungs small{color:var(--text-2);font-size:14px;line-height:1.35;display:block}
+.tick{margin-left:auto;flex:none;width:26px;height:26px;border-radius:8px;background:var(--orange);color:#17181C;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif}
+.ladder-foot{background:var(--ink);color:var(--hero-text);border-radius:13px;padding:16px 18px;font-size:15.5px;line-height:1.5}
+.callout{background:var(--bg-panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin:36px 0;display:flex;gap:18px;align-items:flex-start}
+.callout-num{font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;color:var(--orange);line-height:1;flex:none}
+.callout strong{font-family:Montserrat,sans-serif;font-size:19px;line-height:1.25;display:block;margin-bottom:6px}
+.callout p{margin:0;font-size:16px;color:var(--text-2)}
+.also{max-width:760px;margin:0 auto;padding:8px 22px 64px}
+.also h2{margin-top:8px}
+.also-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.also-grid{grid-template-columns:1fr}}
+.also-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.also-tag{font-size:11.5px;letter-spacing:.1em;color:var(--orange-deep)}
+.also-card h3{margin:10px 0 8px;font-size:20px}
+.also-card p{font-size:15.5px;color:var(--text-2);margin:0}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:14px;color:var(--text-2)}
+.preview-badge{position:fixed;bottom:14px;right:14px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-family:Montserrat,sans-serif;font-weight:800;font-size:12px;letter-spacing:.08em}
+</style></head><body>
+<header class="site"><div class="logo">Think<span>Nerdy</span></div><div class="tag">Serious analytics. Zero stuffiness.</div></header>
+<div class="hero-band"><div class="hero-inner">
+<p class="kicker">Notes from the Nerd</p>
+<h1>I Don't Trust My AI. That's the Point.</h1>
+<p class="dek">How AI earns autonomy in analytics work — one verified rung at a time.</p>
+<div class="meta">ANDREW MILLER · DECEMBER 15, 2026 · 7 MIN READ</div>
+</div></div>
+<main>
+<img class="hero" src="hero.webp" alt="Illustration of a nerd placing the top block on a tower of four charcoal blocks with orange shield checkmarks, while a friendly AI robot holds a blueprint.">
+<div class="share" aria-label="Share this article"><span class="mono">SHARE</span>
+<a href="https://twitter.com/intent/tweet?text=I%20Don%27t%20Trust%20My%20AI.%20That%27s%20the%20Point.&url=https%3A%2F%2Fthinknerdy.co%2Fnotes%2Fi-dont-trust-my-ai" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.1 3.9H6.3L17.8 20z"/></svg></a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthinknerdy.co%2Fnotes%2Fi-dont-trust-my-ai" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthinknerdy.co%2Fnotes%2Fi-dont-trust-my-ai" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.7v8z"/></svg></a>
+<button type="button" class="copy-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://thinknerdy.co/notes/i-dont-trust-my-ai');this.textContent='Copied'" aria-label="Copy link">Copy link</button>
+</div>
+<h2>The question every client asks</h2>
+<p>&quot;How do you know the AI&#x27;s work is right?&quot;</p>
+<p>It&#x27;s the right question, and my honest answer is that I don&#x27;t trust it. I check it, and the checks compound over time.</p>
+<p>AI output is fluent, confident, and wrong in new ways. It doesn&#x27;t write sloppy code that throws an error and falls over. It writes a clean-looking GTM tag with a plausible name and a parameter that&#x27;s almost right. In measurement work, a wrong event doesn&#x27;t crash anything. Nothing turns red. The dashboard keeps filling up with numbers, and the numbers are quietly off for months until someone asks why revenue doesn&#x27;t reconcile.</p>
+<p>So the question isn&#x27;t whether to use AI. It&#x27;s what has to be true before I let it do something without me watching.</p>
+<aside class="pull"><span class="pull-mark">“</span><p>Fluent is not the same as correct.</p></aside>
+<h2>The two wrong ways to trust</h2>
+<p><strong>Eyeball everything.</strong> This is the instinct that sounds responsible. Every tag, every trigger, every payload gets a human look before it ships. It doesn&#x27;t scale for a solo operator, and it&#x27;s less safe than it feels. Tired human review is unreliable. By the hundredth tag, you&#x27;re not reviewing anymore, you&#x27;re waving things through with a vague sense of diligence.</p>
+<p><strong>Vibes-based trust.</strong> &quot;It usually gets it right&quot; is how bad data ships. Usually is not a spec. Fluent is not the same as correct, and a model can hand you the wrong answer with exactly the same confidence as the right one.</p>
+<p>The way out isn&#x27;t more trust or less trust. It&#x27;s moving verification out of a person&#x27;s head and into a system.</p>
+<h2>The ladder</h2>
+<p>The framework I use is a trust ladder. The idea is Lauren Tan&#x27;s, from her work on trusting coding agents with more autonomy step by step, and it reached a wider audience through her conversation with Matt Pocock. That version is about code. Mine is about measurement.</p>
+<p>The definition: autonomy is earned in rungs. Each rung takes a specific, testable assertion out of human review and hands it to a check that runs the same way every time. That distinction matters. A check passing means the work matches what we said we wanted — it doesn&#x27;t prove what we said was right. You climb by building checks, not by believing harder.</p>
+<p>To make it concrete, I&#x27;ll follow one event through all four rungs: the <code>purchase</code> event on a checkout.</p>
+<h3>Rung 1: Written standards</h3>
+<p>The first rung is reviewing against a document instead of against memory. In my process, that document is the measurement glossary and taxonomy — the Codex. It says what a purchase event is called, which parameters it must carry (transaction ID, value, currency, items), and how those parameters are named and typed.</p>
+<p>At this rung, a name is right because the pattern says so, not because it feels right to me. The reviewer, human or AI, checks the work against something written down. That alone removes a lot of &quot;I think we called it that last time.&quot;</p>
+<p>It&#x27;s still a person reading and comparing, though. That&#x27;s why it&#x27;s the bottom rung.</p>
+<h3>Rung 2: Automated validators</h3>
+<p>Next, the comparison stops being a human job. The rule in my process is that the GTM container gets linted against the taxonomy — naming patterns, required parameters, anything that deviates gets flagged — and the data layer payload for the purchase event gets validated against a schema as part of QA, before anything is approved to publish.</p>
+<p>So if the checkout pushes <code>purchase</code> without a currency, or ships <code>value</code> as a string with a dollar sign in it, the validator fails it. Nobody has to notice. The AI can draft the tag all day, and a malformed one can&#x27;t get past this rung.</p>
+<p>What comes off my plate here: naming and structure. A script does it, and the script doesn&#x27;t get tired.</p>
+<h3>Rung 3: Scripted journeys</h3>
+<p>A schema tells you the payload is well-formed. It doesn&#x27;t tell you the event actually fires when a real person checks out.</p>
+<p>So the next rung is a scripted browser journey. The script walks the checkout like a user would, then asserts that the expected events fired, with the right parameters, in the right order: <code>begin_checkout</code> before <code>add_payment_info</code> before <code>purchase</code>, with a transaction ID that matches the order. Consent states belong in the script, too — one run with consent granted, one with it denied, with different assertions for each. What fires, what doesn&#x27;t, and what gets sent in a cookieless state are all things I&#x27;d rather have a test answer than my memory of how the CMP was configured.</p>
+<p>What comes off my plate here: clicking through checkout by hand after every change — for the paths the script actually exercises. A journey only covers the states it walks, which is why the next rung exists.</p>
+<h3>Rung 4: Standing monitors</h3>
+<p>The first three rungs check the work at the moment it ships. But sites change after launch. A developer refactors the confirmation page, a payment provider changes a redirect, a consent banner update shifts what fires.</p>
+<p>The top rung is standing monitoring. The rule in my process is scheduled checks against the GA4 data in BigQuery, looking for event volume anomalies (did <code>purchase</code> count fall off a cliff compared to its recent pattern?) and null parameters (did <code>transaction_id</code> or <code>currency</code> start arriving empty?). Routine review gives way to exception review: the checks watch the signals they&#x27;re built to watch, on a schedule, and a human investigates when one of them breaks pattern. An alert isn&#x27;t a diagnosis — it&#x27;s a tap on the shoulder.</p>
+<p>By rung 4, the default state is &quot;a check is watching this,&quot; and my attention goes to the exceptions instead of the routine.</p>
+<h3>Above the ladder</h3>
+<p>Some things never climb. Publishing to a live container, locking a taxonomy, signing off a policy: these are one-way doors, or close enough to it. They stay human, every time, no matter how good the checks below them get. The AI can prepare the change and the checks can vouch for it, but a person presses the button.</p>
+<aside class="ladder-card" aria-label="The four rungs of the trust ladder">
+<div class="ladder-head"><span class="mono">THE LADDER</span><strong>Four rungs. One human button.</strong></div>
+<ol class="rungs">
+<li><span class="rung-num">01</span><div><strong>Written standards</strong><small>The rule exists outside anyone's head</small></div><span class="tick">✓</span></li>
+<li><span class="rung-num">02</span><div><strong>Automated validators</strong><small>The rule enforces itself on every change</small></div><span class="tick">✓</span></li>
+<li><span class="rung-num">03</span><div><strong>Scripted journeys</strong><small>The real path gets exercised, not eyeballed</small></div><span class="tick">✓</span></li>
+<li><span class="rung-num">04</span><div><strong>Standing monitors</strong><small>Breakage taps you on the shoulder</small></div><span class="tick">✓</span></li>
+</ol>
+<div class="ladder-foot">Above the ladder: one-way doors stay human. Publish, spend, delete — a person presses the button.</div>
+</aside>
+<h2>How you climb: every mistake buys a rung</h2>
+<p>I didn&#x27;t design this ladder in advance on a whiteboard. The retro builds it.</p>
+<p>An event that never fired becomes a journey assertion or a monitor, depending on where it surfaced. A malformed payload becomes a schema test. A badly formed campaign name becomes a validator rule. When something goes wrong, the fix is never just &quot;fix the thing and be more careful.&quot; The fix is &quot;fix the thing, then build the check that would have caught it.&quot;</p>
+<p>If you want the gaming version, every mistake is XP, but only if you spend it. A mistake you fix and forget teaches you nothing the system can use.</p>
+<p>A known failure mode gets cheaper to catch every time after that. Not free — checks need maintenance, and a failure can always recur outside the paths they cover — but cheaper. That&#x27;s the difference between a process and a person trying hard. Trying hard doesn&#x27;t compound. A check does.</p>
+<aside class="pull"><span class="pull-mark">“</span><p>Trying hard doesn't compound. A check does.</p></aside>
+<h2>What it buys</h2>
+<p>For the people who hire or white-label this work, the payoff is practical:</p>
+<ul>
+<li><strong>Tracking that&#x27;s checked on a schedule,</strong> not audited once a year and trusted the other 364 days. The monitors watch their signals on the days nobody&#x27;s looking, and say so when one breaks pattern.</li>
+<li><strong>An audit trail.</strong> When I say &quot;it&#x27;s right,&quot; that points at a check that ran, not at my say-so. If a client or an agency partner asks how I know, I can show them what was tested and when.</li>
+<li><strong>Parallel work without gambling.</strong> For a one-person practice, this is the only way I know to run several things at once responsibly. The checks carry the routine review load, and I carry the judgment.</li>
+</ul>
+<p>That last one matters if you&#x27;re an agency thinking about white-labeling measurement work. You don&#x27;t need to take my word that the work is good. You need to be able to see what stands behind it.</p>
+<h2>Where the ladder stops</h2>
+<p>The ladder doesn&#x27;t remove human attention. It concentrates it on the decisions that are expensive to reverse.</p>
+<p>Definitions stay human: what counts as a conversion, what a &quot;qualified lead&quot; means, which revenue number the business actually trusts. Strategy stays human. So do judgment calls about tradeoffs, like how much consent-mode modeling a client is comfortable relying on.</p>
+<p>There&#x27;s also an honest limit: a check only catches what it was built to catch. A validator won&#x27;t notice that the business quietly changed how it books subscriptions. A monitor won&#x27;t tell you the metric is perfectly healthy and also meaningless. Novel failures still need a human who knows the business. That judgment is the job.</p>
+<aside class="callout"><div class="callout-num">XP</div><div><strong>Every mistake is XP — but only if you spend it.</strong><p>A failure that becomes a check makes the next run safer. A failure that becomes a meeting makes the next meeting longer.</p></div></aside>
+<h2>Start your own ladder this week</h2>
+<p>You don&#x27;t need a full pipeline to begin. Find your single most repeated review comment, the thing you&#x27;ve typed for the tenth time in a QA doc or a Slack thread. &quot;Event names should be snake_case.&quot; &quot;This is missing the currency parameter.&quot; &quot;Why is the campaign name capitalized differently again?&quot;</p>
+<p>Write that comment down as a rule — that&#x27;s rung one. Then make something enforce it, and you&#x27;ve climbed to rung two. Next month&#x27;s mistake gets you the next rung.</p>
+<p>If you&#x27;d like a second set of eyes on where your own tracking sits on this ladder, that&#x27;s what the <a href="/#checkup">Measurement Checkup</a> is for. We&#x27;ll look at what&#x27;s being verified today, what&#x27;s relying on someone&#x27;s good intentions, and which review comment is worth turning into your first check.</p>
+<div class="share" aria-label="Share this article"><span class="mono">SHARE</span>
+<a href="https://twitter.com/intent/tweet?text=I%20Don%27t%20Trust%20My%20AI.%20That%27s%20the%20Point.&url=https%3A%2F%2Fthinknerdy.co%2Fnotes%2Fi-dont-trust-my-ai" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.1 3.9H6.3L17.8 20z"/></svg></a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthinknerdy.co%2Fnotes%2Fi-dont-trust-my-ai" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthinknerdy.co%2Fnotes%2Fi-dont-trust-my-ai" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.7v8z"/></svg></a>
+<button type="button" class="copy-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://thinknerdy.co/notes/i-dont-trust-my-ai');this.textContent='Copied'" aria-label="Copy link">Copy link</button>
+</div>
+</main>
+<section class="also"><div class="sec-head"><p class="kicker">Keep reading</p><h2>You may also like</h2></div>
+<div class="also-grid">
+<article class="also-card"><span class="mono also-tag">COMING SOON</span><h3>Are AI Subscriptions the Next Streaming Services?</h3><p>We cut the cord, then rebuilt cable one $10 subscription at a time. AI is moving down the same road — just not in the way you'd expect.</p></article>
+<article class="also-card"><span class="mono also-tag">COMING SOON</span><h3>Google Analytics Is Great... Stop Relying On It</h3><p>GA is a brilliant witness and a terrible judge. What to build around it before you outgrow it.</p></article>
+</div></section>
+<footer>ThinkNerdy — Serious analytics. Zero stuffiness.</footer>
+
+</body></html>
