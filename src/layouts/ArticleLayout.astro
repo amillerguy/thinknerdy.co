@@ -4,7 +4,7 @@ import ShareButtons from '../components/ShareButtons.astro';
 import Chips from '../components/Chips.astro';
 import Toc from '../components/Toc.astro';
 import PrevNext from '../components/PrevNext.astro';
-import { formatLongDate, isoDate, type Note } from '../lib/notes';
+import { formatLongDate, isoDate, readingTimeMinutes, type Note } from '../lib/notes';
 
 interface Heading { depth: number; slug: string; text: string }
 interface Props {
@@ -16,6 +16,7 @@ interface Props {
 }
 const { entry, headings, prev, next, also } = Astro.props;
 const d = entry.data;
+const readMinutes = readingTimeMinutes(entry.body);
 const url = `https://www.thinknerdy.co/notes/${d.slug}/`;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -39,22 +40,24 @@ const jsonLd = {
   publishedTime={isoDate(d.date!)}
   jsonLd={jsonLd}
 >
+  <article data-pagefind-body>
   <div class="hero-band"><div class="hero-inner">
-    <p class="kicker">Notes from the Nerd</p>
-    <h1>{d.title}</h1>
+    <p class="kicker" data-pagefind-ignore>Notes from the Nerd</p>
+    <h1 data-pagefind-meta="title">{d.title}</h1>
     <p class="dek">{d.dek}</p>
-    <div class="meta">{d.author.toUpperCase()} · {formatLongDate(d.date!)} · {d.readingTime} MIN READ</div>
-    <Chips lane={d.lane} tags={d.tags} />
+    <div class="meta" data-pagefind-ignore>{d.author.toUpperCase()} · {formatLongDate(d.date!)} · {readMinutes} MIN READ</div>
+    <div data-pagefind-ignore><Chips lane={d.lane} tags={d.tags} /></div>
   </div></div>
   <main>
-    <img class="hero" src={`/notes/${d.slug}/hero.webp`} alt={d.heroAlt} />
-    <ShareButtons title={d.title} url={url} />
-    <Toc headings={headings} />
+    <img class="hero" src={`/notes/${d.slug}/hero.webp`} alt={d.heroAlt} data-pagefind-ignore />
+    <div data-pagefind-ignore><ShareButtons title={d.title} url={url} /></div>
+    <div data-pagefind-ignore><Toc headings={headings} /></div>
     <slot />
-    <ShareButtons title={d.title} url={url} />
-    <PrevNext prev={prev} next={next} />
+    <div data-pagefind-ignore><ShareButtons title={d.title} url={url} /></div>
+    <div data-pagefind-ignore><PrevNext prev={prev} next={next} /></div>
   </main>
-  <section class="also"><div class="sec-head"><p class="kicker">Keep reading</p><h2>You may also like</h2></div>
+  </article>
+  <section class="also" data-pagefind-ignore><div class="sec-head"><p class="kicker">Keep reading</p><h2>You may also like</h2></div>
     <div class="also-grid">
       {also.map((a) => (
         <article class="also-card also-like-card"><img src={`/notes/${a.data.slug}/hero.webp`} alt={a.data.cardAlt ?? a.data.heroAlt} width="1600" height="900" loading="lazy" /><span class="mono also-tag">{a.data.tagsLabel.toUpperCase()}</span><h3><a class="also-like-link" href={`/notes/${a.data.slug}/`}>{a.data.title}</a></h3><p>{a.data.dek}</p></article>
