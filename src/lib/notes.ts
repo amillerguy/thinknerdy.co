@@ -33,3 +33,20 @@ export function formatLongDate(date: Date): string {
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
+
+/**
+ * Auto reading time from the raw MDX body (~200 wpm, rounded, min 1).
+ * Import lines are dropped; component/HTML tags are stripped but their
+ * quoted prop text (headings, captions, ladder/tier copy) and inner
+ * text still count, since readers read those too.
+ */
+export function readingTimeMinutes(body: string | undefined): number {
+  if (!body) return 1;
+  const text = body
+    .replace(/^import\s.*$/gm, ' ')
+    .replace(/<[^>]+>/g, (tag) => ' ' + [...tag.matchAll(/"([^"]*)"/g)].map((m) => m[1]).join(' ') + ' ')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
+  const words = text.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+  return Math.max(1, Math.round(words / 200));
+}
