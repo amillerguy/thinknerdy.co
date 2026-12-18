@@ -94,9 +94,10 @@ changes every article, past and future, on the next build.
 ### Drafts and coming-soon
 
 - `draft: true` — excluded from the site entirely (no page, no cards).
-- `comingSoon: true` (with `draft: true`) — renders a "COMING SOON" card on
-  the Notes index only; no article page, excluded from homepage top-3, lane
-  pages, sitemap, and RSS. See `ai-subscriptions-streaming.mdx`.
+- `comingSoon: true` (with `draft: true`) — planned article, kept in content
+  but not shown anywhere public: no card, no article page, excluded from
+  homepage top-3, Notes index, lane pages, sitemap, and RSS.
+  See `ai-subscriptions-streaming.mdx`.
   To publish it later: add date/hero/og, write the body, remove
   the two flags.
 
