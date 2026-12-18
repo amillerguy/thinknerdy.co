@@ -1,0 +1,27 @@
+---
+interface Step { cost: string; heading: string; body: string; models: string }
+interface Props { steps: Step[]; caption: string; ariaLabel?: string }
+const { steps, caption, ariaLabel } = Astro.props;
+---
+<figure class="tier-steps" aria-label={ariaLabel}>
+  <div class="steps">
+    {steps.map((s, i) => (
+      <div class={`step s${i + 1}`}><div class="cost">{s.cost}</div><h4>{s.heading}</h4><p>{s.body}</p><p class="models">{s.models}</p></div>
+    ))}
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+<style is:global>
+.tier-steps{margin:28px 0;font-family:Inter,system-ui,sans-serif}
+.tier-steps .steps{display:flex;align-items:flex-end;gap:10px}
+.tier-steps .step{flex:1;border:1px solid #E3E3E6;border-radius:14px;padding:14px;background:#F7F7F8}
+.tier-steps .step.s2{background:#FFF1E3;border-color:#FDA24D;padding-bottom:34px}
+.tier-steps .step.s3{background:#17181C;color:#fff;border-color:#17181C;padding-bottom:54px}
+.tier-steps .cost{font-family:'JetBrains Mono',monospace;color:#D96E08;font-weight:700;letter-spacing:.08em}
+.tier-steps .s3 .cost{color:#FDA24D}
+.tier-steps h4{margin:6px 0 8px;font-family:Montserrat,sans-serif;font-size:16px;line-height:1.2}
+.tier-steps p{margin:0 0 8px;font-size:14px;line-height:1.45}
+.tier-steps .models{opacity:.85;font-size:13px}
+.tier-steps figcaption{margin-top:10px;font-size:13px;opacity:.75}
+@media(max-width:640px){.tier-steps .steps{flex-direction:column;align-items:stretch}.tier-steps .step.s2,.tier-steps .step.s3{padding-bottom:14px}}
+</style>

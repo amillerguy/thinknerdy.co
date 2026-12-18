@@ -1,0 +1,14 @@
+---
+interface Rung { title: string; note: string }
+interface Props { label?: string; heading: string; rungs: Rung[]; foot: string; ariaLabel?: string }
+const { label = 'THE LADDER', heading, rungs, foot, ariaLabel } = Astro.props;
+---
+<aside class="ladder-card" aria-label={ariaLabel}>
+  <div class="ladder-head"><span class="mono">{label}</span><strong>{heading}</strong></div>
+  <ol class="rungs">
+    {rungs.map((r, i) => (
+      <li><span class="rung-num">{String(i + 1).padStart(2, '0')}</span><div><strong>{r.title}</strong><small>{r.note}</small></div><span class="tick">✓</span></li>
+    ))}
+  </ol>
+  <div class="ladder-foot">{foot}</div>
+</aside>

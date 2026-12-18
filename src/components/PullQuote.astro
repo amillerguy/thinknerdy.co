@@ -1,0 +1,5 @@
+---
+interface Props { mark?: boolean }
+const { mark = false } = Astro.props;
+---
+<aside class="pull">{mark && <span class="pull-mark">“</span>}<p><slot /></p></aside>

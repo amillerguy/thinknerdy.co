@@ -1,0 +1,5 @@
+---
+interface Props { num: string; heading: string }
+const { num, heading } = Astro.props;
+---
+<aside class="callout"><div class="callout-num">{num}</div><div><strong>{heading}</strong><p><slot /></p></div></aside>

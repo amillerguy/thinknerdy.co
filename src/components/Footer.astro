@@ -1,0 +1,26 @@
+---
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+---
+<footer>
+      <div class="wrap foot">
+        <a class="brand" href={home ? "#top" : "/"} aria-label="Back to top">
+          <img src="/images/mascot-logo.png" alt="" width="1234" height="1045" loading="lazy" />
+          <span class="wm">Think<em>Nerdy</em></span>
+        </a>
+        <nav aria-label="Footer">
+          <a href={home ? "#services" : "/#services"}>Services</a>
+          <a href={home ? "#checkup" : "/#checkup"}>Checkup</a>
+          <a href={home ? "#how" : "/#how"}>How it works</a>
+          <a href={home ? "#terms" : "/#terms"}>White-label terms</a>
+          <a href={home ? "#proof" : "/#proof"}>Proof</a>
+          <a href={home ? "#about" : "/#about"}>About</a>
+          <a href={home ? "#notes" : "/#notes"}>Blog</a>
+          <a href={home ? "#contact" : "/#contact"}>Contact</a>
+        </nav>
+        <p class="fine">
+          <span>© 2026 ThinkNerdy · thinknerdy.co</span>
+          <span>Serious analytics. Zero stuffiness.</span>
+        </p>
+      </div>
+    </footer>

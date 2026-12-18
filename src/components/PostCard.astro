@@ -1,0 +1,16 @@
+---
+import Chips from './Chips.astro';
+import { formatCardDate } from '../lib/notes';
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'notes'> }
+const { entry } = Astro.props;
+const d = entry.data;
+---
+<article class="post-card">
+  <img src={`/notes/${d.slug}/hero.webp`} alt={d.cardAlt ?? d.heroAlt} width="1600" height="900" loading="lazy" />
+  <p class="meta">{formatCardDate(d.date!)} · {d.tagsLabel}</p>
+  <Chips lane={d.lane} tags={d.tags} card />
+  <h3>{d.title}</h3>
+  <p>{d.homepageExcerpt ?? d.excerpt}</p>
+  <a class="btn btn-orange" href={`/notes/${d.slug}/`}>Read more</a>
+</article>
