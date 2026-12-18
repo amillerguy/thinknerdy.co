@@ -1,0 +1,40 @@
+name: Unpack Astro source (temporary)
+
+on:
+  push:
+    branches: [astro-migration]
+    paths: [".github/workflows/unpack-astro.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: astro-migration
+      - name: Unpack Astro source and remove old static site
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/astro-src
+          mkdir -p /tmp/astro-src
+          unzip -q thinknerdy-astro-source.zip -d /tmp/astro-src
+          echo "Extracted files:"
+          find /tmp/astro-src -type f | sort
+          test -f /tmp/astro-src/package.json
+          test -d /tmp/astro-src/src
+          test -d /tmp/astro-src/public
+          rm -rf /tmp/astro-src/.github /tmp/astro-src/node_modules /tmp/astro-src/dist /tmp/astro-src/.astro /tmp/astro-src/preview-screenshots /tmp/astro-src/__MACOSX
+          find /tmp/astro-src -name .DS_Store -delete
+          rm -rf notes
+          rm -f index.html sitemap.xml robots.txt favicon.ico favicon-512.png apple-touch-icon.png CNAME thinknerdy-astro-source.zip
+          cp -a /tmp/astro-src/. .
+          rm -f .github/workflows/unpack-astro.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Migrate ThinkNerdy site to Astro"
+          git push origin HEAD:astro-migration
