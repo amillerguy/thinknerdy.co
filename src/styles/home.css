@@ -417,12 +417,18 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
     
       .post-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
       @media (max-width:900px){ .post-grid{grid-template-columns:1fr} }
-      .post-card { background:var(--bg); border:1px solid var(--line); border-radius:18px; padding:22px; display:flex; flex-direction:column; }
+      .post-card { position:relative; background:var(--bg); border:1px solid var(--line); border-radius:18px; padding:22px; display:flex; flex-direction:column; transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
       .post-card img { width:100%; height:auto; border-radius:12px; margin-bottom:16px; }
       .post-card .meta { font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--orange-deep); margin:0 0 8px; }
       .post-card h3 { font-size:21px; line-height:1.2; margin:0 0 10px; }
       .post-card p { color:var(--text-2); font-size:15.5px; line-height:1.55; }
-      .post-card .btn { margin-top:auto; align-self:flex-start; }
+      .post-card .btn { margin-top:auto; align-self:stretch; width:100%; justify-content:center; }
+      .post-card .btn::after { content:""; position:absolute; inset:0; border-radius:18px; }
+      .post-card .chip-lane { position:relative; z-index:1; }
+      @media (hover:hover){ .post-card:hover{ border-color:var(--orange); box-shadow:var(--shadow); transform:translateY(-3px); } }
+      .post-card:focus-within{ border-color:var(--orange); box-shadow:var(--shadow); transform:translateY(-3px); }
+      @media (prefers-reduced-motion:reduce){ .post-card{transition:none} .post-card:hover,.post-card:focus-within{transform:none} }
+      @media (min-width:901px){ .post-card .card-chips{ min-height:70px; align-content:flex-start; } }
       .see-more { text-align:center; margin-top:28px; }
 
 /* --- Astro migration additions: lane/tag chips, TOC, prev/next (incumbent tokens only) --- */
@@ -438,7 +444,6 @@ a.chip:hover{border-color:var(--orange);color:var(--orange-deep)}
 .toc-title{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-deep);margin:0 0 10px}
 .toc ol{margin:0;padding-left:20px;columns:2;column-gap:36px}
 .toc li{font-size:15.5px;margin:4px 0;break-inside:avoid}
-.toc li.toc-h3{margin-left:16px;font-size:14.5px}
 .toc a{color:var(--text);text-decoration:none}
 .toc a:hover{color:var(--orange-deep);text-decoration:underline}
 .toc-mobile{display:none}
