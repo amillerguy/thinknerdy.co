@@ -20,7 +20,6 @@ const notes = defineCollection({
       tagsLabel: z.string(),
       excerpt: z.string(),
       homepageExcerpt: z.string().optional(),
-      readingTime: z.number().int().positive().optional(),
       author: z.string().default('Andrew Miller'),
       seoTitle: z.string().optional(),
       order: z.number().optional(),
@@ -28,8 +27,8 @@ const notes = defineCollection({
       comingSoon: z.boolean().default(false),
     })
     .refine(
-      (d) => d.comingSoon || d.draft || (d.date && d.hero && d.heroAlt && d.og && d.readingTime),
-      { message: 'Published articles require date, hero, heroAlt, og, and readingTime.' },
+      (d) => d.comingSoon || d.draft || (d.date && d.hero && d.heroAlt && d.og),
+      { message: 'Published articles require date, hero, heroAlt, and og.' },
     ),
 });
 
