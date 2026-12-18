@@ -135,3 +135,21 @@ h2[id],h3[id]{scroll-margin-top:96px}
 .pn-label{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-deep);display:block;margin-bottom:6px}
 .pn-title{font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;line-height:1.25;color:var(--text)}
 .lane-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+
+/* --- Pagefind search (Notes index; incumbent tokens only) --- */
+.note-search{margin:0 0 22px}
+.note-search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.note-search input{width:100%;box-sizing:border-box;font-family:Inter,Arial,sans-serif;font-size:16px;color:var(--text);background:var(--bg-panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-height:52px}
+.note-search input::placeholder{color:var(--text-2)}
+.note-search input:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:var(--orange)}
+.note-search-status{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-deep);margin:10px 2px 0;min-height:1em}
+.note-search-status:empty{margin:0;min-height:0}
+.note-search-results{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.note-search-results:empty{margin:0}
+.note-search-results a{display:block;background:var(--bg-panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+@media(hover:hover){.note-search-results a:hover{border-color:var(--orange);box-shadow:var(--shadow);transform:translateY(-2px)}}
+.note-search-results a:focus-visible{border-color:var(--orange);outline:2px solid var(--orange);outline-offset:1px}
+@media(prefers-reduced-motion:reduce){.note-search-results a{transition:none}.note-search-results a:hover{transform:none}}
+.note-search-title{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;line-height:1.25;color:var(--text)}
+.note-search-excerpt{display:block;font-size:15px;line-height:1.55;color:var(--text-2);margin-top:5px}
+.note-search-excerpt mark{background:var(--orange-pale);color:var(--orange-deep);border-radius:3px;padding:0 2px}
