@@ -57,7 +57,7 @@ const jsonLd = {
   <section class="also"><div class="sec-head"><p class="kicker">Keep reading</p><h2>You may also like</h2></div>
     <div class="also-grid">
       {also.map((a) => (
-        <article class="also-card"><span class="mono also-tag">{a.data.tagsLabel.toUpperCase()}</span><h3><a href={`/notes/${a.data.slug}/`} style="color:inherit;text-decoration:none">{a.data.title}</a></h3><p>{a.data.dek}</p></article>
+        <article class="also-card also-like-card"><img src={`/notes/${a.data.slug}/hero.webp`} alt={a.data.cardAlt ?? a.data.heroAlt} width="1600" height="900" loading="lazy" /><span class="mono also-tag">{a.data.tagsLabel.toUpperCase()}</span><h3><a class="also-like-link" href={`/notes/${a.data.slug}/`}>{a.data.title}</a></h3><p>{a.data.dek}</p></article>
       ))}
     </div>
   </section>
