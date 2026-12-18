@@ -1,8 +1,9 @@
-# ThinkNerdy — Astro site (migration preview)
+# ThinkNerdy — Astro site
 
-Full-site Astro migration of thinknerdy.co, built locally as a preview.
-**Nothing here is live.** The incumbent site in `../site/` is untouched, and
-nothing has been pushed to GitHub. Homepage markup/CSS/copy were carried over
+Full-site Astro migration of thinknerdy.co, **live since 2026-12-17**
+(PR #5, squash commit `0ef372e`; GitHub Pages deploys via GitHub Actions).
+This directory is the local copy of the live source in
+`amillerguy/thinknerdy.co`. Homepage markup/CSS/copy were carried over
 verbatim from the incumbent; the only functional homepage change is that the
 Notes cards are rendered by looping the article collection (3 newest).
 
@@ -129,9 +130,9 @@ changes every article, past and future, on the next build.
 - `public/` — favicons, `robots.txt`, `CNAME` (`www.thinknerdy.co`),
   per-article `hero.webp`/`og.jpg` at their incumbent URLs, and extracted
   images (see deviations).
-- `.github/workflows/deploy.yml` — Astro → GitHub Pages workflow for the
-  future merge. **Not run.** When merging, the repo's Pages source must be
-  switched from "deploy from branch" to "GitHub Actions".
+- `.github/workflows/deploy.yml` — Astro → GitHub Pages workflow. Live:
+  Pages source is GitHub Actions (switched 2026-12-17), custom domain
+  `www.thinknerdy.co` with Enforce HTTPS. Pushes to `main` deploy.
 
 ## Migration notes / deviations from verbatim
 
