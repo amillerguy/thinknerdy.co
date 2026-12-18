@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import NoteCard from '../../../components/NoteCard.astro';
+import NoteSearch from '../../../components/NoteSearch.astro';
 import { publishedNotesDesc, type Note } from '../../../lib/notes';
 import '../../../styles/notes.css';
 
@@ -28,11 +29,12 @@ const label = lane === 'ai' ? 'AI' : lane.charAt(0).toUpperCase() + lane.slice(1
     <p class="dek">Articles in the {label} lane.</p>
   </div></div>
   <main>
+    <NoteSearch />
     <nav class="lane-filter" aria-label="Filter by lane">
       <a class="chip" href="/notes/">All</a>
       {lanes.map((l) => <a class:list={['chip', { 'chip-lane': l === lane }]} href={`/notes/lane/${l}/`}>{l}</a>)}
     </nav>
-    <div class="also-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="notes-grid">
       {entries.map((entry) => <NoteCard entry={entry} />)}
     </div>
   </main>

@@ -14,7 +14,7 @@ h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(34px,6vw,54
 .dek{font-size:20px;opacity:.85;margin:0 0 20px;line-height:1.45}
 .meta{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.06em;opacity:.75}
 main{max-width:1180px;margin:0 auto;padding:32px clamp(18px,4vw,44px) 56px}
-img.hero{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);display:block}
+img.hero{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);display:block}
 .share{display:flex;align-items:center;gap:10px;margin:22px 0 6px}
 .share .mono{font-size:12px;letter-spacing:.1em;color:var(--text-2);margin-right:2px}
 .share a,.copy-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:11px;background:var(--bg-panel);color:var(--text);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;font-family:Inter,sans-serif;font-size:13px;font-weight:600}
@@ -43,6 +43,9 @@ a{color:var(--orange-deep)}
 .also{max-width:1180px;margin:0 auto;padding:8px clamp(18px,4vw,44px) 64px}
 .also h2{margin-top:8px}
 .also-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.notes-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.notes-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.also-grid{grid-template-columns:1fr}}
 .also-card{position:relative;background:var(--bg-panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
 .note-card,.also-like-card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
@@ -53,7 +56,7 @@ a{color:var(--orange-deep)}
 .also-card .btn{width:100%;justify-content:center}
 .note-card .btn::after{content:"";position:absolute;inset:0;border-radius:16px}
 .also-card .chip-lane{position:relative;z-index:1}
-@media(min-width:720px){.also-card .card-chips{min-height:70px;align-content:flex-start}}
+@media(min-width:721px){.also-card .card-chips{min-height:70px;align-content:flex-start}}
 .also-card img{height:auto}
 .also-like-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px;display:block}
 .also-like-link{color:inherit;text-decoration:none}

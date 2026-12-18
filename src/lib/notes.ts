@@ -15,11 +15,6 @@ export async function publishedNotesDesc(): Promise<Note[]> {
   return (await publishedNotes()).reverse();
 }
 
-export async function comingSoonNotes(): Promise<Note[]> {
-  const all = await getCollection('notes');
-  return all.filter((n) => n.data.comingSoon);
-}
-
 export function formatCardDate(date: Date): string {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
