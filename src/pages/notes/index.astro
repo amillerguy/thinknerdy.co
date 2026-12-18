@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NoteCard from '../../components/NoteCard.astro';
+import NoteSearch from '../../components/NoteSearch.astro';
 import { publishedNotesDesc, comingSoonNotes } from '../../lib/notes';
 import '../../styles/notes.css';
 
@@ -19,6 +20,7 @@ const lanes = [...new Set(published.map((n) => n.data.lane))];
     <p class="dek">Occasional essays on analytics, AI, and the tools reshaping both, written for curious readers.</p>
   </div></div>
   <main>
+    <NoteSearch />
     <nav class="lane-filter" aria-label="Filter by lane">
       <a class="chip chip-lane" href="/notes/">All</a>
       {lanes.map((lane) => <a class="chip" href={`/notes/lane/${lane}/`}>{lane}</a>)}

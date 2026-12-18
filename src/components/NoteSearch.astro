@@ -1,0 +1,107 @@
+---
+/**
+ * Custom Pagefind search UI for the Notes index.
+ * The index is generated at build time into dist/pagefind/ by the
+ * astro-pagefind integration; only article pages carry
+ * data-pagefind-body, so results are articles only.
+ * In `astro dev` the integration serves the last built index from
+ * dist/ — run `npm run build` once first, or search shows a
+ * graceful "not available yet" note instead of breaking.
+ */
+---
+<div class="note-search">
+  <form role="search" id="note-search-form">
+    <label class="note-search-label" for="note-search-input">Search the notes</label>
+    <input
+      id="note-search-input"
+      type="search"
+      name="q"
+      placeholder="Search the notes…"
+      autocomplete="off"
+      aria-describedby="note-search-status"
+    />
+  </form>
+  <p class="note-search-status" id="note-search-status" aria-live="polite"></p>
+  <ul class="note-search-results" id="note-search-results"></ul>
+</div>
+
+<script>
+  const form = document.getElementById('note-search-form');
+  const input = document.getElementById('note-search-input') as HTMLInputElement | null;
+  const status = document.getElementById('note-search-status');
+  const list = document.getElementById('note-search-results');
+  let pagefindPromise: Promise<any> | null = null;
+  let debounce: ReturnType<typeof setTimeout> | undefined;
+  let requestSeq = 0;
+
+  function loadPagefind() {
+    if (!pagefindPromise) {
+      pagefindPromise = import(/* @vite-ignore */ '/pagefind/pagefind.js').then(async (pf) => {
+        if (pf.init) await pf.init();
+        return pf;
+      });
+    }
+    return pagefindPromise;
+  }
+
+  function clearResults(message = '') {
+    if (list) list.innerHTML = '';
+    if (status) status.textContent = message;
+  }
+
+  async function runSearch(query: string) {
+    const seq = ++requestSeq;
+    if (query.trim().length < 2) {
+      clearResults();
+      return;
+    }
+    let pagefind;
+    try {
+      pagefind = await loadPagefind();
+    } catch {
+      if (seq === requestSeq) {
+        clearResults('Search index not available yet — it is generated at build time (npm run build).');
+      }
+      return;
+    }
+    const search = await pagefind.search(query);
+    if (seq !== requestSeq || !list || !status) return;
+    const results = await Promise.all(search.results.slice(0, 8).map((r: any) => r.data()));
+    if (seq !== requestSeq) return;
+    list.innerHTML = '';
+    if (results.length === 0) {
+      status.textContent = `No notes match “${query.trim()}”.`;
+      return;
+    }
+    status.textContent = results.length === 1 ? '1 result' : `${results.length} results`;
+    for (const result of results) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = result.url;
+      const title = document.createElement('span');
+      title.className = 'note-search-title';
+      title.textContent = result.meta?.title ?? result.url;
+      const excerpt = document.createElement('span');
+      excerpt.className = 'note-search-excerpt';
+      // Pagefind excerpts are generated from our own article HTML and
+      // contain <mark> highlights; that markup is intentional.
+      excerpt.innerHTML = result.excerpt ?? '';
+      a.append(title, excerpt);
+      li.append(a);
+      list.append(li);
+    }
+  }
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (input) runSearch(input.value);
+  });
+  input?.addEventListener('input', () => {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => runSearch(input.value), 200);
+  });
+  input?.addEventListener('focus', () => {
+    // Warm the index on first focus; failures surface on actual search.
+    loadPagefind().catch(() => {});
+  }, { once: true });
+</script>

@@ -9,7 +9,8 @@ Notes cards are rendered by looping the article collection (3 newest).
 
 Approved additions on top of the incumbent design: lane/tag chips, an
 auto-generated table of contents, previous/next article links, lane index
-pages, and an RSS feed.
+pages, an RSS feed, Pagefind search on the Notes index, and auto
+reading time.
 
 ## Run it
 
@@ -47,7 +48,6 @@ tags: ["ai", "field-guide"]
 tagsLabel: "AI"       # human label shown in card meta, e.g. "AI · Measurement"
 excerpt: "Card excerpt on the Notes index and lane pages."
 homepageExcerpt: "Optional different excerpt for the homepage card."
-readingTime: 8
 order: 4              # tie-breaker when two articles share a date (chronology)
 ---
 ```
@@ -83,6 +83,10 @@ Adding that one file (plus images) and rebuilding updates **everything**:
 - "You may also like" cross-links on every other article
 - previous/next links on this article and its chronological neighbors
 - `sitemap.xml` and `rss.xml`
+- the Pagefind search index (article pages only — see below)
+- reading time in the article meta line, computed from the body word
+  count at ~200 wpm (rounded, minimum 1 minute); there is no
+  `readingTime` frontmatter field anymore
 
 No other page is edited by hand. Changing a component (e.g. share buttons)
 changes every article, past and future, on the next build.
@@ -93,7 +97,7 @@ changes every article, past and future, on the next build.
 - `comingSoon: true` (with `draft: true`) — renders a "COMING SOON" card on
   the Notes index only; no article page, excluded from homepage top-3, lane
   pages, sitemap, and RSS. See `ai-subscriptions-streaming.mdx`.
-  To publish it later: add date/hero/og/readingTime, write the body, remove
+  To publish it later: add date/hero/og, write the body, remove
   the two flags.
 
 ### Lanes and tags
@@ -106,6 +110,22 @@ changes every article, past and future, on the next build.
   ai/governance/analytics; GA = lane `measurement`, tags
   analytics/google-analytics/measurement; vocabulary = lane `ai`, tags
   ai/field-guide.
+
+## Search (Pagefind)
+
+The Notes index has a search box backed by
+[Pagefind](https://pagefind.app/) via the `astro-pagefind` integration
+(custom UI in `src/components/NoteSearch.astro`). The index is generated
+at build time into `dist/pagefind/`; only article pages are indexed
+(`data-pagefind-body` in `ArticleLayout.astro`, with share buttons, TOC,
+chips, prev/next, and "You may also like" marked
+`data-pagefind-ignore`), so results are articles, not homepage/nav text.
+
+Dev-mode caveat: the index only exists after a build. Run
+`npm run build` once and `astro dev` will serve that (possibly stale)
+index; with no `dist/` yet, the search box shows a graceful
+"index not available yet" note instead of erroring. Rebuild to refresh
+the index after editing article text.
 
 ## How it's put together
 
