@@ -1,0 +1,163 @@
+---
+title: "Google Analytics Is Great... Stop Relying On It"
+dek: "GA is a brilliant witness and a terrible judge."
+description: "Google Analytics is a brilliant witness and a terrible judge. Why GA alone can't tell you revenue truth or cause — and the stack to build around it."
+date: "2026-12-15"
+slug: "google-analytics-is-great"
+hero: "/notes/google-analytics-is-great/hero.webp"
+heroAlt: "ThinkNerdy mascot looking through an orange telescope at a dashboard, coins, shopping carts, a phone, and a handshake."
+cardAlt: "ThinkNerdy mascot looking through an orange telescope at a dashboard, coins, carts, a phone, and a handshake"
+og: "/notes/google-analytics-is-great/og.jpg"
+lane: "measurement"
+tags: ["analytics", "google-analytics", "measurement"]
+tagsLabel: "Analytics"
+excerpt: "GA is a brilliant witness and a terrible judge. Why GA alone can't tell you revenue truth or cause — and the stack to build around it."
+readingTime: 9
+order: 2
+---
+
+import Callout from '../../components/Callout.astro';
+import PullQuote from '../../components/PullQuote.astro';
+
+Picture the monthly marketing meeting. Google Analytics says the site drove one revenue number. Shopify or the CRM says another. Finance, working from recognized revenue, says a third.
+
+Everyone looks at the marketing lead like they've been caught lying. They probably haven't. The three totals can differ without any team being wrong, because they answer three different questions. But before you explain the gap away, check that you're comparing the same orders, dates, currencies, and revenue definitions. Duplicate purchase events and missing refunds produce gaps that aren't definitional at all.
+
+- **GA** reports the browser and app events it managed to observe.
+- **The CRM or commerce platform** reports orders, deals, and who owns them.
+- **Finance or the ERP** reports revenue that was actually recognized, after refunds, cancellations, and timing rules.
+
+The problem isn't that GA is broken. We took a witness and sat it in the judge's chair. Then we got mad when it started handing down verdicts it had no way to reach.
+
+So here's the argument. GA is an excellent behavior sensor. It keeps getting promoted into three jobs it can't do alone: revenue truth, cross-channel causal truth, and the organization's whole decision system. "Stop relying on it" doesn't mean buy more tools. It means demote GA to sensor and promote definitions, reconciliation, and decisions.
+
+## GA is great, actually
+
+I'm not here to dunk on GA. It's free, it has a flexible event-based model for web and app, and it ships with explorations for funnels, paths, and cohorts. It also plugs into Google Ads, Search Console, and Looker Studio without much ceremony. For the price of zero dollars, that's absurd value.
+
+The real killer feature is the BigQuery export. Standard properties get a daily batch export capped at 1 million events, and streaming export has no stated event-count limit (per Google's documentation). That's what turns GA from a dead-end dashboard into a sensor that feeds a stack. Turn it on early: it preserves history from setup onward, beyond the UI's retention window, but it doesn't backfill what you missed.
+
+There's more under the hood. Data-driven attribution is built in. Consent Mode can model some of the behavior you can't observe directly. You can even stitch offline conversions back in through the Measurement Protocol or data import, tied to a client\_id or User-ID. Most organizations just never build that part.
+
+And everyone has it. W3Techs (11 Dec 2026) reports GA on 45.4% of all websites, which is an 80.3% share among sites where the traffic analysis tool is known. HTTP Archive's 2025 Web Almanac (published 15 Jan 2026) found GA on 53% of the sites it analyzed.
+
+So here's a fair line: if GA disappeared tomorrow, most marketing teams would be blinder, not freer. The problem isn't that GA is bad. It's that it's good enough to stop you from asking what it can't see.
+
+<Callout num="45.4%" heading="of all websites run Google Analytics">80.3% share where the traffic tool is known (W3Techs, 11 Dec 2026). Dominance isn't the problem. Promotion is.</Callout>
+
+## But it only sees the browser's version of events
+
+GA's data isn't simply "great data." It's partial, modelled, and quietly lossy. It's excellent inside its field of vision and blind outside it. Here's where the edges are.
+
+**Ad blockers.** GWI data via Backlinko (Q2 2025) puts it at 29.5% of internet users worldwide using an ad blocker at least sometimes, and 32.5% in the US. Careful here: "uses a blocker sometimes" is not the same as "you lost 29.5% of your sessions." Your real number depends on your audience. A developer-heavy B2B site and a grandmother-heavy gardening shop will look very different. But it's not zero, and you probably don't know what it is.
+
+**Safari.** WebKit's Intelligent Tracking Prevention caps cookies written by JavaScript at 7 days, and at 24 hours when the visit arrived via a link decorated with tracker parameters. GA's `_ga` cookie asks for two years. Under those conditions, Safari gives it a week. Returning visitors start looking new, and source continuity fragments. Nothing throws an error. The numbers just quietly get a little worse.
+
+**Consent.** Behavioral modelling for unconsented traffic requires advanced Consent Mode, plus at least 1,000 denied events per day and at least 1,000 granted users per day (per Google). Meeting those thresholds still doesn't guarantee eligibility. A smaller site may get no modelling at all and simply lose the unconsented slice.
+
+**Modelled isn't observed.** The BigQuery export holds observed data without behavioral modelling. So the GA UI, the API, and BigQuery can legitimately disagree with each other, and nobody did anything wrong.
+
+**UI limits.** These are boring, and they bite:
+
+- Data retention is 2 or 14 months, and the default is 2. Go check yours.
+- Explorations sample above 10 million events per query on standard properties.
+- Thresholding can hide low-count rows.
+- High-cardinality dimensions fold the long tail into "(other)."
+
+**Predictive features.** The AI-flavored headline features need at least 1,000 returning users who trigger the condition and at least 1,000 who don't (per Google). Plenty of small and mid-size businesses never qualify, and the feature just sits there looking promising.
+
+None of this makes GA useless. It makes GA a sensor with a known field of view, and you should know where that field ends.
+
+## And it can't see the money or the cause
+
+Even a perfectly implemented GA can only report what you sent it. That leaves a revenue truth gap.
+
+GA doesn't know about refunds and cancellations, margin or COGS, phone orders, POS sales, or manually keyed orders. It doesn't know whether a lead was any good, how long the sales cycle ran, or whether the customer renewed. It doesn't know lifetime value. A form fill is not pipeline, and pipeline is not recognized revenue. Each step loses something, and GA mostly watches the first one.
+
+Attribution has its own limits. Data-driven attribution is a black box in practice: you can't inspect your model's weights, and it only credits touchpoints GA can see. It can't see walled-garden impressions that never produced a click. It can't see dark social, podcasts, peer communities, or the rest of a B2B buying group that never visited your site.
+
+More important, attribution answers "which observed click gets credit," not "what caused revenue." Those are different questions. Getting at cause takes evidence designed for the question: a holdout experiment, incrementality testing, marketing mix modelling, triangulated against each other. None of that requires a warehouse to start, and a warehouse alone doesn't provide it. Nobody gets causality out of a single report.
+
+Meanwhile, the pieces that would complete the picture often already exist inside the company. Salesforce's State of Marketing report (n=4,450, fielded Oct–Nov 2025, and yes, a vendor survey) found marketing orgs average at least 7 data sources. Only 26% are completely satisfied with how they unify them, and only 51–58% have full access to commerce, sales, and service data. The data is in the building. It just isn't joined.
+
+<PullQuote mark>A form fill is not pipeline, and pipeline is not recognized revenue.</PullQuote>
+
+## Data is not insight
+
+Even if you fix collection, you can still end up with a pile of numbers and no decisions.
+
+A Precisely and Drexel LeBow survey of more than 550 data and analytics professionals (published 5 Nov 2024, and vendor co-authored, so weigh accordingly) found that 67% don't completely trust the data they use for decision-making. 64% named data quality their top challenge, and 45% cited inconsistent definitions or formats. That's not a tooling complaint. That's people saying they don't agree on what the words mean.
+
+You can see how it plays out. Sessions and engagement rate go on a dashboard. There's no KPI tree connecting them to money, no targets, no owners, no review cadence, and no experiments. That's reporting theater. It looks like measurement, and nobody changes anything because of it.
+
+GA's automated insights can flag an anomaly. They don't know your margin, your capacity, your pricing change last Tuesday, or that sales rejected half of those leads. The anomaly is real. The meaning isn't in the data.
+
+A quick warning on AI. An assistant that queries GA inherits every blind spot above and adds fluent confidence on top. My rule: AI may query the semantic layer. It may not invent it.
+
+Definitions make a number comparable. A decision owner, a threshold, and a review date make it actionable. The unglamorous layer that does this:
+
+- A UTM registry
+- Written metric definitions
+- A reconciliation cadence with an agreed acceptable variance
+- Data-quality alerts
+
+Without those, the failure is specific: if marketing counts submitted forms and sales counts accepted leads, the dashboard can show growth while qualified pipeline falls.
+
+<PullQuote mark>Definitions make a number comparable. A decision owner, a threshold, and a review date make it actionable.</PullQuote>
+
+## When GA alone is enough
+
+Don't over-build. Seriously. If most of this describes you, GA is probably enough:
+
+- You have a single website or app.
+- Click-to-revenue is short.
+- Revenue is mostly online and observable.
+- Spend is concentrated in Google and organic.
+- No sales team qualifies leads offline.
+- Decisions are directional, not dollar-precise.
+
+In that case, GA4 plus GTM, Search Console, and Looker Studio, with a monthly reconciliation to orders or leads, is genuinely enough. Go improve your offer and landing pages instead.
+
+Also, let me concede something. GA4 plus GTM (including server-side), BigQuery, and Looker Studio already *is* a stack. It covers collection, storage, modelling, and BI. What it lacks by default is non-Google truth (CRM, commerce, finance, calls), identity beyond Google's, semantic definitions, data-quality monitoring, and the decision layer.
+
+Over-building has real costs: pipelines to maintain, connector bills, forked metric definitions, warehouse numbers nobody trusts, and the opportunity cost of not fixing the creative or the checkout.
+
+One more thing. Swapping sensors rarely fixes governance. Moving to Plausible, Fathom, Matomo, Mixpanel, Amplitude, or PostHog may be the right call for privacy or product analytics reasons. But you'll bring your undefined metrics and missing UTM discipline with you. Adding a different *kind* of source, like CRM, commerce, or calls, usually helps far more.
+
+## The stack beyond GA, by stage
+
+Grow by stage, and gate each stage with a readiness signal. Don't grow because of vendor envy. GA is a great party member. It's not the whole party.
+
+<div class="table-wrap">
+
+| Stage | What's added | Question GA alone couldn't answer | Ready signal |
+| --- | --- | --- | --- |
+| 1. GA-led, reconciled | GA4 + GTM, Consent Mode, UTM registry, KPI definitions, Search Console, Looker Studio, retention set to 14 months, BigQuery export on (even if unused), monthly reconciliation to orders/leads | What happened on the site, directionally, and how far is GA from money truth? | Default. Stay here if single motion / short cycle. |
+| 2. Connected | CRM/commerce/call-tracking/ad-platform sources joined (native connectors, imports, offline conversions, client\_id/User-ID capture into CRM), server-side tagging if volume/privacy warrants, BI dashboard with defined metrics, data-quality alerts | Which campaigns create qualified pipeline / profitable orders, after refunds and lag? | GA vs. CRM/finance fights; lead quality varies by channel; spend decisions need margin/LTV. |
+| 3. Warehouse/governed | BigQuery/Snowflake + ELT + dbt/semantic layer, identity stitching, reverse-ETL/audience sync, experimentation, MMM/incrementality, metric governance + review cadence | What *caused* growth, what happens if we move budget, and can finance sign the number? | Multi-channel spend at scale, board-level CAC/LTV questions, an analyst/data owner exists. |
+
+</div>
+
+**Stage 1 is underrated.** Most of the value is in doing it properly: setting retention to 14 months, turning on the BigQuery export before you need it, writing the definitions down, and reconciling monthly so the gap between GA and money is a known number instead of a meeting argument.
+
+**On cost, be honest.** Stage 2 can be near $0 in software and expensive only in attention. Stage 3 typically runs hundreds to low-thousands of dollars a month, plus build and maintenance. Never quote a stack total without "plus someone to run it." Server-side GTM runs roughly $30–50 per server per month, with 2–3 servers recommended, and Google doesn't promise any particular percentage of conversion recovery. It can help. Treat it as plumbing, not magic.
+
+Pick the smallest set of tools that answers the question your readiness signal is asking. The table is the shopping list; the trigger is the permission slip.
+
+## Close: demote GA, promote decisions
+
+Keep GA. Stop asking it to be the whole truth.
+
+If you want a quick gut check, here's a short audit:
+
+1. Which decision needs a better number, and who owns it?
+
+2. Which system governs that metric, and what exactly does it count?
+
+3. When did you last reconcile it, and what unexplained gap would trigger an investigation?
+
+4. What evidence would make you change spend, stop a campaign, or run a test?
+
+And the two settings that take five minutes: retention at 14 months, BigQuery export on. If you can't answer the four questions quickly, you've found your next project. It probably isn't a new tool.
+
+If you'd rather have a second pair of eyes on it, that's what the [Measurement Checkup](/#checkup) is for.

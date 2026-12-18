@@ -1,0 +1,134 @@
+---
+title: "AI Isn't Scary. The Vocabulary Is."
+dek: "AI's intimidating vocabulary, translated — a field guide for normal humans."
+description: "Harness, LLM, repo, branch, CI/CD — AI vocabulary explained in plain English with one workshop analogy, plus six questions to ask any AI vendor."
+date: "2026-12-17"
+slug: "ai-isnt-scary-the-vocabulary-is"
+hero: "/notes/ai-isnt-scary-the-vocabulary-is/hero.webp"
+heroAlt: "ThinkNerdy mascot in a gray suit at a workshop bench with an open notebook and a friendly robot, tools hanging on the wall behind him."
+cardAlt: "ThinkNerdy mascot in a gray suit at a workshop bench with an open notebook and a friendly robot"
+og: "/notes/ai-isnt-scary-the-vocabulary-is/og.jpg"
+lane: "ai"
+tags: ["ai", "field-guide"]
+tagsLabel: "AI"
+excerpt: "AI's intimidating vocabulary, translated — a field guide for normal humans."
+readingTime: 10
+order: 3
+seoTitle: "AI Isn't Scary. The Vocabulary Is. | ThinkNerdy"
+---
+
+import PullQuote from '../../components/PullQuote.astro';
+import TierSteps from '../../components/TierSteps.astro';
+
+A friend said something to me recently that I haven't stopped thinking about. "If I say... Harness, LLM, Session, Branch, Repo, CI/CD, Sub-agents, MD files... most people don't know what they mean."
+
+He's right. If you've ever nodded along while someone said "the sub-agent reads the MD file from the repo," and quietly hoped nobody asked you a follow-up question, this one's for you.
+
+Most of these ideas are ordinary. They just have intimidating names. One workshop, one apprentice, no code: I'll cover the words that matter if you use AI or get sold AI, end with six questions you can ask any AI vendor, and put the builder vocabulary in an optional sidebar at the end.
+
+## First, the biggest confusion: ChatGPT, Claude, Gemini… they're services, not AI models
+
+Let's set up the picture we'll use for the whole article.
+
+Picture a **workshop** with an **apprentice** inside. The apprentice is the AI model. The workshop is the app or service you actually talk to. Keep those two apart in your head and about half of the confusion goes away.
+
+<PullQuote>The apprentice never learns between jobs. Only the paperwork on the bench changes.</PullQuote>
+
+One way this apprentice is unlike a human one, and it matters for everything below: it never learns between jobs. Every shift it walks in with the same skills and no recollection of yesterday. Only the paperwork on the bench changes — and who puts that paperwork there is most of what this article is about.
+
+**The model is the apprentice.** It's the actual AI system, built by a lab and then plugged into the lab's own apps and other companies' products. GPT, Claude, and Gemini are families of models — though Claude and Gemini are also the names of the consumer apps, which tells you how much care the industry takes with naming.
+
+**LLM** stands for large language model. It's a model trained on huge amounts of text to predict what comes next, then tuned to follow instructions and hold a conversation. Predicting what comes next is the core mechanism.
+
+**ChatGPT, and apps like it, are the workshop.** The workshop decides what to hand the apprentice, which tools and rules to provide, and what to save. So when someone says "ChatGPT said...", they're naming a product, not the exact model or setup behind the answer. And the setup changes the answer. The same apprentice in two different workshops can behave very differently.
+
+Training is how the apprentice got built; using it doesn't change it. An app can save your chat and use it to shape later replies, which can make a product *seem* to learn about you — but that's paperwork, not training. Whether a company keeps your chats, or uses them to train later models, are separate questions, and both are in the six at the end.
+
+**Prompt.** This is the work order you hand the apprentice. A clear one states the goal, the constraints, and maybe an example of what good looks like. That improves your odds. It doesn't guarantee anything.
+
+### The models you'll actually hear about
+
+A useful way to group them is by price and what you'd use them for. Names date fast — these are current as I write this in December 2026 — but the pattern holds:
+
+- **Fast and cheap** — Claude Haiku and the smaller GPT and Gemini models. Quick answers, simple tasks, pennies. This is what's quietly running inside a lot of apps.
+- **Everyday workhorses** — Claude Sonnet, GPT Sol, Gemini Hydrogen. Start here for most writing, questions, and routine work.
+- **Premium options for harder jobs** — Gemini Neon is a step up in price; Claude Opus and Gemini Carbon cost more again; and Claude Fable and GPT Astra are the priciest of the lot. Reach for these when a task is hard enough to justify the extra cost — and remember a higher price buys a stronger model, not a guaranteed-correct answer.
+
+<TierSteps ariaLabel="Model tiers by relative cost and typical tasks, December 2026" steps={[{"cost": "$", "heading": "Fast and cheap", "body": "Quick answers, simple tasks", "models": "Claude Haiku · smaller GPT & Gemini"}, {"cost": "$$", "heading": "Everyday workhorses", "body": "Most writing, questions, routine work", "models": "Claude Sonnet · GPT Sol · Gemini Hydrogen"}, {"cost": "$$$", "heading": "Premium, for harder jobs", "body": "Hard analysis, long documents", "models": "Gemini Neon · Claude Opus · Gemini Carbon · Claude Fable & GPT Astra (priciest)"}]} caption="Relative cost and typical use, December 2026. Names change; the steps stay. A higher step buys a stronger model, not a guaranteed-correct answer." />
+
+Why you'd care which one you're getting: speed, cost, and how much you can trust it with something difficult. A service that won't tell you which tier is answering is a workshop that won't tell you who's on shift. That's vendor question number one, and now you know why it's first.
+
+## "What does it know about me?"
+
+This is the question I hear most, and the vocabulary here is where people get tripped up.
+
+**Context window.** Think of it as the size of the workbench — the limit on how much the app can put in front of the apprentice for *this* response. What's actually on the bench right now is the context. It does not hold every file you've ever uploaded or every chat you've ever had. If there's too much to fit, the app might drop some of it, summarize it, or go fetch pieces as needed. And a bigger bench isn't the same as perfect attention. A huge pile of stuff on the bench doesn't mean every item got equal care.
+
+**Token.** The apprentice doesn't read letters or words exactly. It reads little text tiles called tokens. A tile might be a whole word, part of a word, or a piece of punctuation. You'll hear tokens mentioned because limits and some pricing are measured in them: how much fits on the bench, how much a service charges.
+
+**Session, chat history, and memory.** These get lumped together, and they shouldn't be.
+
+- A **session** is one ongoing conversation — one shift at the bench. What the apprentice can actually see during it is the context, which may not include everything said earlier in a long chat.
+- **Chat history** is your saved past conversations. Reopen an old chat and the app puts old messages back on the bench — though in a very long chat it may summarize or trim rather than restore every word.
+- **Memory** is a feature that carries facts across different chats, like "this person is vegetarian" or "prefers short answers." Some products blur this with chat history and pull from past chats automatically. My standard: if a product remembers things about you, you should be able to see what it saved. Not every product meets that standard yet.
+
+When someone says "it remembers me," ask which one they mean: saved, supplied for this answer, or carried into the next chat.
+
+**"Chat with your documents," second brains, and other promises.** You'll see this feature everywhere; it often uses a method called **RAG** (retrieval-augmented generation), though an app can also just put a whole document on the bench. RAG works like an open-book exam where someone else picks which pages to slide across the bench: the app searches your documents, grabs a few passages it *thinks* are relevant, and hands those over. Helpful — but finding a passage isn't finding the right passage, and neither one makes the answer correct.
+
+Two related buzzwords, since you'll hear them in the same pitch. A **second brain** is the filing cabinet plus the habit of keeping it: your notes, organized so you — and now an AI — can retrieve them. It's a practice, not a technology. **AgentOS** and similar labels are mostly marketing for the workshop layer itself; there's no settled definition, so when a vendor says it, ask what's actually inside. Filing cabinet, handed pages, workshop label: three different things that get sold as one.
+
+**Hallucination.** This belongs right after open-book, so "open-book" doesn't start to sound like "verified." A hallucination is output that is false or unsupported — often, though not always, sounding plausible. The classic example is a confident citation to a court case or research paper that doesn't exist: right format, right tone, no such document. That's not a deliberate lie; it's text that fits the pattern, where the pattern-fitting text happens to be wrong. Which is why checking matters.
+
+## "What can it do?"
+
+So far, the apprentice reads and writes. Here's where it gets to *act*.
+
+**Tools.** Think of tools hanging on the workshop wall, not hands growing out of the apprentice. Tools are capabilities the surrounding software makes available: a web browser, a calculator, a calendar, a code runner. With a browser tool, the apprentice can look things up, though it can still land on a bad source. Without one, it can't check live facts through that route at all. Same apprentice, different wall.
+
+**Agent.** There's a difference between answering a request and carrying out a multi-step task with some independence. "What's a good way to plan this trip?" is an answer. "Compare prices, book the trip after I approve, and email me the itinerary" is a task. An agent is a setup that does the second kind of thing. There's no sharp industry-wide line here. A chatbot can use tools, and an agent can have a chat window. The practical question is always about **permissions**: what is it allowed to touch, and who signs off before it does?
+
+<PullQuote>Asked nicely, written down, enforced. Only the third kind reliably holds.</PullQuote>
+
+**House rules: system prompts, instruction files, and guardrails.** Three layers people lump together. A **system prompt** is instructions the app supplies to the apprentice, often invisible to you — tone, persona, topics to avoid. **Instruction files** like AGENTS.md or CLAUDE.md are rules builders write down in the project, which some tools load automatically at the start of a session. And **guardrails** are rules enforced by software outside the model — a filter, a permission check, a hard block. The ordering matters: asked nicely, written down, enforced. Only the third kind reliably holds.
+
+**Harness.** Here's the word from my friend's list, and now you know what it wraps. The harness is the software setup that runs and coordinates the model inside the workshop: it supplies the instructions, connects the tools, and manages what happens around the apprentice. If you want one question the word teaches you to ask, it's this: **what can this app access and do?**
+
+A few quick ones:
+
+- **Multimodal** means the model works with more than one kind of input or output — text plus images, say — not necessarily every medium there is.
+- **API** (application programming interface) is a defined way for one piece of software to ask another to do something. When an app "uses AI," it's usually calling a model through an API.
+- **Open versus closed models.** The line is whether the model's learned parameters — its weights — are available. Open-weight means you can download the model files and run them yourself, if you have suitable hardware and the license allows your use; it doesn't automatically mean open-source or unrestricted. Closed models you generally reach through someone's service, though open models can be hosted too.
+
+## Six questions you can now ask any AI vendor
+
+Next time someone's selling you an AI product, or your company is adopting one, you can ask:
+
+1. **Which model is actually in there?** Not the product name. The model, or at least the family.
+2. **What can it access right now?** Which tools, files, or parts of the web are on the wall?
+3. **What does the provider keep, and for how long?** That's about retention.
+4. **Can it use my data for training?** Separate from retention: a product can keep your chats without training on them. Ask whether inputs, uploaded files, or outputs can be used for training, and whether that depends on your plan or settings.
+5. **Can it *do* things, or only say things, and who approves the doing?** That's the agent and permissions question.
+6. **How is its work checked before it reaches me?** Is there a human, an automated check, or nothing?
+
+None of these require a technical background. They just require knowing which part of the workshop you're asking about. If you want to go deeper on how much to trust the answers, I wrote [I Don't Trust My AI. That's the Point.](https://www.thinknerdy.co/notes/i-dont-trust-my-ai/) about exactly that.
+
+## Optional sidebar: Things you hear when people build with AI
+
+This is the part of my friend's list that never shows up in the app store descriptions. These are the words from people who build with AI, or who build software at all.
+
+**MD files (Markdown).** Markdown is a simple way to format plain text — headings, lists, bold — in files usually ending in `.md`, readable in any text editor. Builders use them as notebooks or recipe cards: project notes and instructions. Some tools automatically load specially named instruction files, which is why builders care. But a `.md` file only influences the model if the product actually loads it; writing instructions in one doesn't mean the apprentice reads it every session.
+
+**Repo (repository).** A project binder, plus a record of saved versions. Teams use it to keep their files in one place and track recorded changes over time. It records *saved* changes, not every keystroke, and it can rewind to those saved points — not to arbitrary moments between them.
+
+**Branch.** A parallel draft with a shared starting point — gamers, think alternate save file. You make your changes on the side, and later try to combine them with the main version; a branch doesn't have to be merged back at all. Branches let people work without stepping on each other. The combining part is where things can get messy.
+
+**Sub-agents.** Separate helpers assigned separate jobs: one researches, one writes, one reviews. One thing worth knowing: they may all be the same underlying model, so a second pass from a sub-agent isn't necessarily an independent check. Two copies of the same apprentice can share the same blind spots.
+
+**CI/CD.** Continuous integration and continuous delivery: an assembly line for software changes. Integration means everyone's changes get merged into the main version frequently — that's what branches feed into — typically with automated builds and tests. Delivery keeps those changes ready to release; some setups go further and deploy automatically. Passing checks proves only that those checks passed, and not every pipeline blocks a release when something fails.
+
+## Ordinary ideas, intimidating names
+
+That's the whole trick. An apprentice who never learns between jobs, a workshop that decides what it sees and what it can touch, and a handful of words for the paperwork, the tools, and the checks.
+
+You don't have to become a tech person. You just need enough of the words to ask the six questions — and to know, next time someone says "the sub-agent reads the MD file from the repo," that you could translate every word of it.

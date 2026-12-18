@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { prev?: CollectionEntry<'notes'>; next?: CollectionEntry<'notes'> }
+const { prev, next } = Astro.props;
+---
+{(prev || next) && (
+  <nav class="prev-next" aria-label="More articles">
+    {prev && (
+      <a class="pn-card pn-prev" href={`/notes/${prev.data.slug}/`}>
+        <span class="pn-label">← Previous article</span>
+        <span class="pn-title">{prev.data.title}</span>
+      </a>
+    )}
+    {next && (
+      <a class="pn-card pn-next" href={`/notes/${next.data.slug}/`}>
+        <span class="pn-label">Next article →</span>
+        <span class="pn-title">{next.data.title}</span>
+      </a>
+    )}
+  </nav>
+)}

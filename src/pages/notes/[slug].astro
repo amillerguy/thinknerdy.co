@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { publishedNotes, type Note } from '../../lib/notes';
+import '../../styles/notes.css';
+
+export async function getStaticPaths() {
+  const notes = await publishedNotes(); // chronological ascending
+  return notes.map((entry, i) => ({
+    params: { slug: entry.data.slug },
+    props: {
+      entry,
+      prev: notes[i - 1],
+      next: notes[i + 1],
+      also: notes.filter((n) => n.data.slug !== entry.data.slug),
+    },
+  }));
+}
+
+interface Props { entry: Note; prev?: Note; next?: Note; also: Note[] }
+const { entry, prev, next, also } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<ArticleLayout entry={entry} headings={headings} prev={prev} next={next} also={also}>
+  <Content />
+</ArticleLayout>

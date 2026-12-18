@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NoteCard from '../../components/NoteCard.astro';
+import { publishedNotesDesc, comingSoonNotes } from '../../lib/notes';
+import '../../styles/notes.css';
+
+const published = await publishedNotesDesc();
+const comingSoon = await comingSoonNotes();
+const lanes = [...new Set(published.map((n) => n.data.lane))];
+---
+<BaseLayout
+  title="Notes from the Nerd — ThinkNerdy"
+  description="Occasional essays on analytics, AI, and the tools reshaping both, written for curious readers."
+  canonical="https://www.thinknerdy.co/notes/"
+>
+  <div class="hero-band"><div class="hero-inner">
+    <p class="kicker">Notes from the Nerd</p>
+    <h1>Thinking out loud, in public</h1>
+    <p class="dek">Occasional essays on analytics, AI, and the tools reshaping both, written for curious readers.</p>
+  </div></div>
+  <main>
+    <nav class="lane-filter" aria-label="Filter by lane">
+      <a class="chip chip-lane" href="/notes/">All</a>
+      {lanes.map((lane) => <a class="chip" href={`/notes/lane/${lane}/`}>{lane}</a>)}
+    </nav>
+    <div class="also-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      {published.map((entry) => <NoteCard entry={entry} />)}
+      {comingSoon.map((entry) => <NoteCard entry={entry} />)}
+    </div>
+  </main>
+</BaseLayout>

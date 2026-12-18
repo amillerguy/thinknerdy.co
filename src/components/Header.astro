@@ -1,0 +1,40 @@
+---
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+---
+<header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href={home ? "#top" : "/"} aria-label="ThinkNerdy home">
+          <img src="/images/mascot-logo.png" alt="" width="1234" height="1045" />
+          <span class="wm">Think<em>Nerdy</em></span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <nav class="nav-links" id="navLinks" aria-label="Main">
+          <a href={home ? "#services" : "/#services"}>Services</a>
+          <a href={home ? "#checkup" : "/#checkup"}>Checkup</a>
+          <a href={home ? "#how" : "/#how"}>How it works</a>
+          <a href={home ? "#about" : "/#about"}>About</a>
+          <a href={home ? "#notes" : "/#notes"}>Blog</a>
+          <a href={home ? "#faq" : "/#faq"}>FAQ</a>
+          <a class="btn btn-orange" href={home ? "#contact" : "/#contact"}>Start a project</a>
+        </nav>
+      </div>
+    </header>
+<script is:inline>
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function () {
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  navLinks.addEventListener('click', function (e) {
+    if (e.target.closest('a')) {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Open menu');
+    }
+  });
+</script>

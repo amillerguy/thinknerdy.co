@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NoteCard from '../../../components/NoteCard.astro';
+import { publishedNotesDesc, type Note } from '../../../lib/notes';
+import '../../../styles/notes.css';
+
+export async function getStaticPaths() {
+  const published = await publishedNotesDesc();
+  const lanes = [...new Set(published.map((n) => n.data.lane))];
+  return lanes.map((lane) => ({
+    params: { lane },
+    props: { lane, entries: published.filter((n) => n.data.lane === lane), lanes },
+  }));
+}
+
+interface Props { lane: string; entries: Note[]; lanes: string[] }
+const { lane, entries, lanes } = Astro.props;
+const label = lane === 'ai' ? 'AI' : lane.charAt(0).toUpperCase() + lane.slice(1);
+---
+<BaseLayout
+  title={`${label} — Notes from the Nerd — ThinkNerdy`}
+  description={`ThinkNerdy articles in the ${lane} lane.`}
+  canonical={`https://www.thinknerdy.co/notes/lane/${lane}/`}
+>
+  <div class="hero-band"><div class="hero-inner">
+    <p class="kicker">Notes from the Nerd</p>
+    <h1>{label}</h1>
+    <p class="dek">Articles in the {label} lane.</p>
+  </div></div>
+  <main>
+    <nav class="lane-filter" aria-label="Filter by lane">
+      <a class="chip" href="/notes/">All</a>
+      {lanes.map((l) => <a class:list={['chip', { 'chip-lane': l === lane }]} href={`/notes/lane/${l}/`}>{l}</a>)}
+    </nav>
+    <div class="also-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      {entries.map((entry) => <NoteCard entry={entry} />)}
+    </div>
+  </main>
+</BaseLayout>

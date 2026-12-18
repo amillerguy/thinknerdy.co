@@ -1,0 +1,22 @@
+---
+interface Heading { depth: number; slug: string; text: string }
+interface Props { headings: Heading[] }
+const { headings } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+{items.length > 0 && (
+  <>
+    <nav class="toc toc-desktop" aria-label="Table of contents">
+      <p class="toc-title">In this article</p>
+      <ol>
+        {items.map((h) => <li class:list={{ 'toc-h3': h.depth === 3 }}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ol>
+    </nav>
+    <details class="toc toc-mobile">
+      <summary>In this article</summary>
+      <ol>
+        {items.map((h) => <li class:list={{ 'toc-h3': h.depth === 3 }}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ol>
+    </details>
+  </>
+)}

@@ -1,0 +1,10 @@
+---
+interface Props { lane: string; tags?: string[]; card?: boolean }
+const { lane, tags = [], card = false } = Astro.props;
+const laneLabel = lane === 'ai' ? 'AI' : lane.charAt(0).toUpperCase() + lane.slice(1);
+const shownTags = tags.filter((t) => t !== lane);
+---
+<div class:list={['chips', { 'card-chips': card }]}>
+  <a class="chip chip-lane" href={`/notes/lane/${lane}/`}>{laneLabel}</a>
+  {shownTags.map((t) => <span class="chip">{t}</span>)}
+</div>
