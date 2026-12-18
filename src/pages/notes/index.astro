@@ -2,11 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NoteCard from '../../components/NoteCard.astro';
 import NoteSearch from '../../components/NoteSearch.astro';
-import { publishedNotesDesc, comingSoonNotes } from '../../lib/notes';
+import { publishedNotesDesc } from '../../lib/notes';
 import '../../styles/notes.css';
 
 const published = await publishedNotesDesc();
-const comingSoon = await comingSoonNotes();
 const lanes = [...new Set(published.map((n) => n.data.lane))];
 ---
 <BaseLayout
@@ -25,9 +24,8 @@ const lanes = [...new Set(published.map((n) => n.data.lane))];
       <a class="chip chip-lane" href="/notes/">All</a>
       {lanes.map((lane) => <a class="chip" href={`/notes/lane/${lane}/`}>{lane}</a>)}
     </nav>
-    <div class="also-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="notes-grid">
       {published.map((entry) => <NoteCard entry={entry} />)}
-      {comingSoon.map((entry) => <NoteCard entry={entry} />)}
     </div>
   </main>
 </BaseLayout>
